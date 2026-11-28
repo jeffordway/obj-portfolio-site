@@ -79,12 +79,12 @@ export function startGrid(
   options: GridOptions = {}
 ): () => void {
   const {
-    cellSize = 72,
+    cellSize = 112,
     lineAlpha = 0.09,
     density = 14,
-    speed = 2.2,
-    tailLength = 5,
-    leadLength = 1.2,
+    speed = 1.4,
+    tailLength = 3.5,
+    leadLength = 0.8,
     glowRadius = 26,
     turnChance = 0.3,
   } = options;
