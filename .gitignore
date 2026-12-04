@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Personal AI tool settings (never commit)
 .claude/settings.local.json
+
+# The example file lists the variable names (no values), so it is committed
+!.env.example
