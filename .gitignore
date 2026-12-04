@@ -44,3 +44,6 @@ next-env.d.ts
 # old build output, never commit
 /dist
 /.sanity
+
+# Personal AI tool settings (never commit)
+.claude/settings.local.json
