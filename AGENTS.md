@@ -4,10 +4,15 @@ Jeff Ordway's personal portfolio site. Jeff owns it personally (not a company).
 
 ## Working with Jeff
 
-- Jeff is a beginner coder. Explain what you are doing in plain words, one step at a time.
+The same rules sit at the top of every one of Jeff's repos.
+
+- Jeff is a beginner coder. Explain what you're doing in plain words, one step at a time.
 - Lead with the answer and keep replies short. No em dashes.
-- Say plainly what you tested and what you did not. Never report something as working unless you ran it.
+- Say plainly what you tested and what you didn't. Never call something working unless you ran it.
 - Ask before deleting files, changing hosting or environment settings, or pushing to `main`.
+- Work on a branch. Run the typecheck and tests before pushing.
+- Secrets live in `.env.local`, which is never committed. `.env.example` lists the names with no values.
+- Quick experiments go in `~/Developer/_scratch`, not in this repo.
 
 ## Stack
 
@@ -22,6 +27,7 @@ Jeff Ordway's personal portfolio site. Jeff owns it personally (not a company).
 - `pnpm dev`: run the site locally
 - `pnpm test`: run the Jest tests
 - `pnpm build`: production build. Run this before pushing.
+- `pnpm typecheck`: check the TypeScript types
 - `pnpm lint`: currently broken (the ESLint config crashes). Fixing it is on the to-do list.
 
 ## Where things are
