@@ -90,7 +90,9 @@ export const siteConfig: SiteConfig = {
   name: "Jeff Ordway",
   description:
     "I build tools to help you live boldly, serve purposefully, and pursue excellence.",
-  url: "https://jeffordway.com",
+  // The one true address of the site. Vercel sends visitors to the "www"
+  // version, so every link, the sitemap and search engines use it too.
+  url: "https://www.jeffordway.com",
   author: "Jeff Ordway",
   copyrightYear: new Date().getFullYear(),
 };

@@ -13,6 +13,8 @@ import { Tag } from '@/components/ui/tag/Tag'; // Import the Tag component
 export const metadata: Metadata = {
   title: 'Design System',
   description: 'Visual library of UI components for the obj-portfolio project.',
+  // A page for Jeff, not for visitors, so keep it out of search results
+  robots: { index: false, follow: false },
 };
 
 export default function DesignSystemPage() {
