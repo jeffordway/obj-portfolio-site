@@ -4,6 +4,7 @@ import { Barlow } from "next/font/google";
 
 // --- Providers & Analytics ---
 import { ThemeProvider } from "@/providers/ThemeProvider";
+import { siteConfig } from "@/lib/site";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -12,12 +13,28 @@ import "@/styles/globals.css";
 
 // --- Metadata & SEO ---
 export const metadata: Metadata = {
+  // Lets Next.js turn relative links (like "/about") into full URLs in meta tags
+  metadataBase: new URL(siteConfig.url),
   title: {
-    template: "%s | Jeff Ordway - Portfolio",
-    default: "Jeff Ordway - Portfolio",
+    // Each page sets its own title, and " | Jeff Ordway" is added after it
+    template: "%s | Jeff Ordway",
+    default: "Jeff Ordway",
   },
   description:
     "Hey, I'm Jeff Ordway, a creator with a passion for purpose and a knack for turning faith into action. I build tools to help you live boldly, serve purposefully, and pursue excellence.",
+  // Tells search engines the preferred address of each page. "./" means "this page".
+  alternates: { canonical: "./" },
+  // How links look when shared on LinkedIn, iMessage, Slack, X and so on.
+  // The preview picture comes from opengraph-image.tsx in this folder.
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    locale: "en_US",
+    url: "./",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
   authors: [{ name: "Jeff Ordway" }],
   creator: "Jeff Ordway",
   publisher: "Jeff Ordway",

@@ -109,6 +109,7 @@ export async function getProjects(): Promise<Project[]> {
     _id,
     title,
     slug,
+    date,
     heroImage { 
       ..., 
       asset->{
@@ -213,7 +214,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
         url
       }
     },
-    "date": publishedAt,
+    date,
     "categories": categories[]->{ 
       _id,
       title,

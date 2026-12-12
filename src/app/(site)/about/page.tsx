@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 // Import the query functions and types from our centralized queries file
 import { getSkills, getAboutPageData, type Skill, type AboutPageData } from "@/lib/sanity/queries";
 import { HeroBackground } from "@/components/layouts/HeroBackground";
@@ -20,7 +21,13 @@ const aboutVideoPath = "/videos/about.mp4";
 
 // Types are now imported from @/lib/sanity/queries
 
-export default async function HomePage() {
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Jeff Ordway's story, values and skills: purpose-driven design and development.",
+};
+
+export default async function AboutPage() {
   // --- Fetch Skills Data from Sanity ---
   // Using the centralized getSkills function
   const skillsData = await getSkills();

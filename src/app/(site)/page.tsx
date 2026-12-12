@@ -19,9 +19,11 @@ import avatarImage from "@/assets/avatar.png";
 
 // Features
 import { LazyProjects } from '@/components/features/LazyProjects';
+import { siteConfig, socialLinks } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Jeff Ordway - Purpose-Driven Design and Development",
+  // "absolute" skips the " | Jeff Ordway" ending so the name isn't there twice
+  title: { absolute: "Jeff Ordway | Purpose-Driven Design and Development" },
   description:
     "I build tools to help you live boldly, serve purposefully, and pursue excellence.",
 };
@@ -31,8 +33,24 @@ export const revalidate = 60;
 export default async function HomePage() {
   const projects = await getProjects();
 
+  // Structured data: tells search engines this site is about a person,
+  // and links his social profiles to him. Shows up as JSON in the page source.
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    jobTitle: "Designer and Developer",
+    sameAs: socialLinks.map((link) => link.href),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Safe: built from our own constants above, never from visitor input
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       {/* Hero Section */}
       <div className="relative">
         <HeroBackground
