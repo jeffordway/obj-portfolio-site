@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Behind-the-scenes pages that shouldn't show up in search results
-      disallow: ["/api/", "/studio", "/design-system"],
+      disallow: ["/api/", "/design-system"],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
   };

@@ -1,57 +1,9 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 import Image, { StaticImageData } from "next/image";
-import { createImageUrlBuilder, type SanityImageSource, type SanityImageObject, type SanityImageWithAssetStub } from "@sanity/image-url";
-import { client } from "@/sanity/lib/client";
 import { MeshBackground } from "@/components/ui/background/MeshBackground";
 import { GridBackground } from "@/components/ui/background/GridBackground";
 import { BackgroundMotionToggle } from "@/components/ui/background/BackgroundMotionToggle";
-
-// We'll use standard Sanity types without extensions to keep the code clean
-
-/**
- * Initialize Sanity image URL builder
- */
-const builder = createImageUrlBuilder(client);
-
-/**
- * Converts a Sanity image reference to a URL builder
- */
-function urlFor(source: SanityImageObject | SanityImageWithAssetStub) {
-  return builder.image(source);
-}
-
-/**
- * Type guard for Next.js StaticImageData
- */
-function isStaticImageData(obj: unknown): obj is StaticImageData {
-  return (
-    typeof obj === "object" &&
-    obj !== null &&
-    "src" in obj &&
-    typeof obj.src === "string" &&
-    "height" in obj &&
-    "width" in obj
-  );
-}
-
-/**
- * Type guard for Sanity image objects
- */
-function isSanityImageWithAsset(
-  obj: unknown
-): obj is SanityImageObject | SanityImageWithAssetStub {
-  return (
-    typeof obj === "object" &&
-    obj !== null &&
-    (("asset" in obj &&
-      typeof obj.asset === "object" &&
-      obj.asset !== null &&
-      (("_ref" in obj.asset && typeof obj.asset._ref === "string") ||
-        ("url" in obj.asset && typeof obj.asset.url === "string"))) ||
-      ("_type" in obj && obj._type === "image" && "_ref" in obj))
-  );
-}
 
 /**
  * Props for the HeroBackground component
@@ -63,8 +15,8 @@ interface HeroBackgroundProps {
   videoSrc?: string;
   /** Still image shown while the video loads */
   videoPoster?: string;
-  /** Image source from Sanity CMS or local static import */
-  imageSrc?: SanityImageSource | StaticImageData;
+  /** Image: a path under /public (like "/images/x.jpg") or an imported image */
+  imageSrc?: string | StaticImageData;
   /** Alt text for the image (accessibility) */
   imageAlt?: string;
   /** Additional classes for the container */
@@ -82,48 +34,10 @@ export function HeroBackground({
   className,
   overlayClassName,
 }: HeroBackgroundProps) {
-  // Process image source to get final URL and blur data
-  let finalSrc: string | StaticImageData | undefined = undefined;
-  let finalBlurUrl: string | undefined = undefined;
-
-  if (imageSrc) {
-    if (isStaticImageData(imageSrc)) {
-      // Handle locally imported images (via import statement)
-      finalSrc = imageSrc;
-      finalBlurUrl = imageSrc.blurDataURL;
-    } else if (isSanityImageWithAsset(imageSrc)) {
-      // Handle Sanity CMS images
-      try {
-        // Ask Sanity for a screen-sized version, not the full original upload.
-        // The image sits behind an overlay, so 2400px wide at quality 80 is plenty.
-        finalSrc = urlFor(imageSrc)
-          .width(2400)
-          .auto("format")
-          .fit("max")
-          .quality(80)
-          .url();
-
-        // Generate a low-quality placeholder for blur effect
-        // This is the Next.js recommended approach for blur placeholders
-        finalBlurUrl = urlFor(imageSrc)
-          .width(20)
-          .height(20)
-          .quality(20)
-          .blur(10)
-          .url();
-      } catch (error) {
-        console.error("Error generating Sanity image URL:", error, imageSrc);
-      }
-    } else if (typeof imageSrc === "string") {
-      // Handle direct string URLs
-      finalSrc = imageSrc;
-    } else {
-      console.error(
-        "HeroBackground: Received unexpected or incomplete imageSrc type.",
-        imageSrc
-      );
-    }
-  }
+  // An imported image comes with a tiny blurred preview; a /public path doesn't
+  const finalSrc = imageSrc;
+  const finalBlurUrl =
+    imageSrc && typeof imageSrc === "object" ? imageSrc.blurDataURL : undefined;
 
   // Only render image if there's no video and we have a valid image source
   const shouldRenderImage = !animation && !videoSrc && finalSrc;
@@ -169,7 +83,7 @@ export function HeroBackground({
           preload="metadata"
         />
       )}
-      {/* Image Background - handles both Sanity and local images */}
+      {/* Image Background */}
       {shouldRenderImage && finalSrc && (
         <div className="fixed inset-0 w-full h-screen">
           <Image

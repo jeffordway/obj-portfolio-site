@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 // Import the query functions and types from our centralized queries file
-import { getSkills, getAboutPageData, type Skill, type AboutPageData } from "@/lib/sanity/queries";
+import { getSkills } from "@/lib/content";
 import { HeroBackground } from "@/components/layouts/HeroBackground";
 import { HeroContent } from "@/components/layouts/HeroContent";
 import { Section } from "@/components/layouts/Section";
@@ -13,13 +13,10 @@ import Image from "next/image";
 import profileImage from "@/assets/profile.jpg";
 import { SkillsDisplay } from "@/components/features/SkillsDisplay";
 import { BentoGrid, type BentoGridItem } from "@/components/features/BentoGrid";
-import { type PortableTextBlock } from "@portabletext/react"; // Import PortableTextBlock
 import { coreValues } from "@/lib/site";
 
 // Use direct path to public video file instead of next-video import
 const aboutVideoPath = "/videos/about.mp4";
-
-// Types are now imported from @/lib/sanity/queries
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,10 +24,9 @@ export const metadata: Metadata = {
     "Jeff Ordway's story, values and skills: purpose-driven design and development.",
 };
 
-export default async function AboutPage() {
-  // --- Fetch Skills Data from Sanity ---
-  // Using the centralized getSkills function
-  const skillsData = await getSkills();
+export default function AboutPage() {
+  // Skills come from src/content/skills.ts
+  const skillsData = getSkills();
 
   // --- Bento Grid Items ---
   const bentoItems: BentoGridItem[] = [
@@ -118,13 +114,6 @@ export default async function AboutPage() {
       </React.Fragment>
     ));
   };
-
-  // Fetch about page data using the centralized getAboutPageData function
-  const aboutData = await getAboutPageData();
-  
-  if (aboutData) {
-    console.log("About page data fetched:", JSON.stringify(aboutData, null, 2));
-  }
 
   return (
     <>
