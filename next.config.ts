@@ -6,12 +6,14 @@ import { withBotId } from "botid/next/config";
 const csp = [
   "default-src 'self'",
   // Next.js adds small inline scripts, so 'unsafe-inline' is needed without nonces
-  "script-src 'self' 'unsafe-inline'",
+  // vercel.live is the comment toolbar Vercel shows on preview deployments
+  "script-src 'self' 'unsafe-inline' https://vercel.live",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://cdn.sanity.io",
   "font-src 'self'",
   "media-src 'self'",
-  "connect-src 'self' https://*.apicdn.sanity.io https://*.api.sanity.io",
+  "connect-src 'self' https://*.apicdn.sanity.io https://*.api.sanity.io https://vercel.live",
+  "frame-src https://vercel.live",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -58,7 +60,9 @@ const nextConfig: NextConfig = {
         // which blunts many kinds of attack. It's in "report only" mode for now:
         // browsers log anything that breaks the rules (in the dev tools console)
         // but don't block it. Once a few weeks pass with no surprises, rename the
-        // key to 'Content-Security-Policy' to enforce it.
+        // key to 'Content-Security-Policy' to enforce it. Before you do, open
+        // /contact on a preview and check the console: one script there uses
+        // eval, and if it's the bot check, script-src needs 'unsafe-eval'.
         // The Sanity Studio (/studio) is skipped because it loads from many places.
         source: '/((?!studio).*)',
         headers: [{ key: 'Content-Security-Policy-Report-Only', value: csp }],
