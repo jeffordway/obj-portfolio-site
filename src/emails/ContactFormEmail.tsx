@@ -8,7 +8,7 @@ import {
   Text,
   Link,
   Preview,
-} from "@react-email/components";
+} from "react-email";
 
 interface ContactFormEmailProps {
   senderName: string;

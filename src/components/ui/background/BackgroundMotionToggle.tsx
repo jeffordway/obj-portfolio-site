@@ -43,6 +43,8 @@ export function BackgroundMotionToggle({ className }: { className?: string }) {
   // Start paused if the visitor's device asks for reduced motion.
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Syncing with a browser setting that only exists after load, so this is intended
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPaused(true);
       apply(true);
     }

@@ -47,12 +47,12 @@ async function mockRevalidateHandler(
     }
 
     // Revalidate based on document type
-    revalidateTag(parsedBody._type);
+    revalidateTag(parsedBody._type, {});
     
     // Also revalidate specific content if slug is available
     if (parsedBody.slug?.current) {
       const specificTag = `${parsedBody._type}-${parsedBody.slug.current}`;
-      revalidateTag(specificTag);
+      revalidateTag(specificTag, {});
     }
 
     // Return success response
@@ -128,7 +128,7 @@ describe('Sanity Webhook Revalidation API', () => {
     expect(result.status).toBe(200);
     expect(result.body.revalidated).toBe(true);
     expect(result.body.body._type).toBe('project');
-    expect(revalidateTag).toHaveBeenCalledWith('project');
+    expect(revalidateTag).toHaveBeenCalledWith('project', {});
     expect(revalidateTag).toHaveBeenCalledTimes(1);
   });
 
@@ -148,8 +148,8 @@ describe('Sanity Webhook Revalidation API', () => {
     expect(result.body.revalidated).toBe(true);
     expect(result.body.body._type).toBe('project');
     expect(result.body.body.slug.current).toBe('test-project');
-    expect(revalidateTag).toHaveBeenCalledWith('project');
-    expect(revalidateTag).toHaveBeenCalledWith('project-test-project');
+    expect(revalidateTag).toHaveBeenCalledWith('project', {});
+    expect(revalidateTag).toHaveBeenCalledWith('project-test-project', {});
     expect(revalidateTag).toHaveBeenCalledTimes(2);
   });
 

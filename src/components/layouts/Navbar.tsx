@@ -14,6 +14,7 @@ import { Icon } from "@/components/ui/icon/Icon";
 import { Section } from "@/components/layouts/Section";
 import { navLinks, socialLinks } from "@/lib/site";
 import { useScroll } from "@/hooks/useScroll";
+import { useMounted } from "@/hooks/useMounted";
 
 export interface NavbarProps {
   className?: string;
@@ -21,13 +22,13 @@ export interface NavbarProps {
 
 export const Navbar = ({ className }: NavbarProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  // The mobile menu is "portaled" to <body>, which only exists in the browser
+  const mounted = useMounted();
   const pathname = usePathname();
   // Once the page scrolls, the bar gets a soft background so content does not show through it
   const { isScrolled } = useScroll({ scrollThreshold: 10 });
 
   useEffect(() => {
-    setMounted(true);
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -76,12 +77,6 @@ export const Navbar = ({ className }: NavbarProps) => {
       </ExternalLink>
     ));
 
-  // Portal component for the mobile menu
-  const MobileMenuPortal = ({ children }: { children: React.ReactNode }) => {
-    if (!mounted) return null; // Ensure portal only mounts client-side
-    return createPortal(children, document.body);
-  };
-
   return (
     <>
       <header
@@ -128,8 +123,9 @@ export const Navbar = ({ className }: NavbarProps) => {
         </Section>
       </header>
 
-      {/* Mobile Menu Portal */}
-      <MobileMenuPortal>
+      {/* Mobile menu, rendered straight into <body> once we are in the browser */}
+      {mounted &&
+        createPortal(
         <div
           id="mobile-menu"
           role="dialog"
@@ -153,8 +149,9 @@ export const Navbar = ({ className }: NavbarProps) => {
           <div className="mt-12 flex flex-row justify-center gap-8">
             {renderSocialLinks(true)}
           </div>
-        </div>
-      </MobileMenuPortal>
+        </div>,
+          document.body
+        )}
     </>
   );
 };

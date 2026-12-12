@@ -10,35 +10,30 @@ const mockDeriveCategories = deriveCategories as jest.MockedFunction<typeof deri
 
 const skill: Skill = {
   _id: 'skill1',
-  _type: 'skill',
   title: 'React',
-  slug: { current: 'react', _type: 'slug' },
-  category: { _ref: 'cat1', _type: 'reference' }
+  slug: { current: 'react' },
+  category: { _id: 'cat1', title: 'Frontend' }
 };
 const category: Category = {
   _id: 'cat1',
-  _type: 'category',
   title: 'Frontend',
-  slug: { current: 'frontend', _type: 'slug' },
-  iconName: 'react',
+  slug: { current: 'frontend' },
 };
 
 const projectWithCategories: Project = {
   _id: 'proj1',
-  _type: 'project',
   title: 'Project With Categories',
   skills: [skill],
   categories: [category],
-  slug: { current: 'proj1', _type: 'slug' },
+  slug: { current: 'proj1' },
 };
 
 const projectWithoutCategories: Project = {
   _id: 'proj2',
-  _type: 'project',
   title: 'Project Without Categories',
   skills: [skill],
   categories: [],
-  slug: { current: 'proj2', _type: 'slug' },
+  slug: { current: 'proj2' },
 };
 
 describe('useProjectWithDerivedCategories', () => {
