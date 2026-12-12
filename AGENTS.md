@@ -49,3 +49,16 @@ The same rules sit at the top of every one of Jeff's repos.
 5. **Motion must be pausable.** Any background that keeps moving needs the pause button (`BackgroundMotionToggle`) and must respect the reduced-motion setting.
 6. **Only show work Jeff owns or has written permission to show.**
 7. Comment code so a beginner can follow it.
+
+## Cloud threads
+
+This site has its own Claude Code Project, separate from OBJ Creative's apps.
+It doesn't use the OBJ Creative design system. The project's instructions cover
+how to hand work back and what needs Jeff's go-ahead.
+
+- Builds and tests work without a `.env` file: the public Sanity project ID and
+  dataset have defaults in `src/sanity/env.ts`.
+- Cloud threads don't have the secret keys (`RESEND_API_KEY`,
+  `SANITY_WEBHOOK_SECRET`). Test the contact form and webhook on the Vercel
+  preview instead.
+- The repo is public. Never commit keys, `.env` files, or personal data.
