@@ -57,7 +57,8 @@ export const Icon = ({
       )}
       {...props}
     >
-      <IconComponent className="w-full h-full" />
+      {/* createElement because the icon is picked at runtime from a fixed list */}
+      {React.createElement(IconComponent, { className: "w-full h-full" })}
     </div>
   );
 };
