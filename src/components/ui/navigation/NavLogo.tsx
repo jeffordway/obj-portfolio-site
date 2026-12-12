@@ -13,7 +13,7 @@ export function NavLogo() {
           "hover:scale-110",
           "transition-all duration-500 ease-in-out"
         )}
-        title="My Custom Logo"
+        title="Jeff Ordway"
       />
     </Link>
   );

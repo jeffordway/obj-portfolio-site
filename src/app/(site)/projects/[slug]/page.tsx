@@ -45,14 +45,25 @@ export async function generateMetadata({
       notFound(); // Trigger 404 if project not found
     }
 
+    // The project's hero picture becomes its link preview image
+    const heroImage = project.heroImage || project.mainImage;
+    const ogImage = heroImage
+      ? urlFor(heroImage).width(1200).height(630).fit("crop").auto("format").url()
+      : undefined;
+
     return {
-      title: `${project.title} | ${siteConfig.name}`,
+      // The layout adds " | Jeff Ordway" after this
+      title: project.title,
       description: project.headline ?? siteConfig.description,
+      alternates: { canonical: `/projects/${slug}` },
       openGraph: {
-        title: `${project.title} | ${siteConfig.name}`,
+        title: project.title,
         description: project.headline ?? siteConfig.description,
         type: "article",
-        // Consider adding an openGraph image if available
+        url: `/projects/${slug}`,
+        ...(ogImage && {
+          images: [{ url: ogImage, width: 1200, height: 630, alt: project.title }],
+        }),
       },
     };
   } catch (error) {

@@ -11,7 +11,7 @@ import { RiArrowLeftLine } from "@remixicon/react";
 import notFoundImage from "@/assets/not-found.jpeg";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | Jeff Ordway",
+  title: "Page Not Found",
   description: "The page you're looking for doesn't exist.",
 };
 
