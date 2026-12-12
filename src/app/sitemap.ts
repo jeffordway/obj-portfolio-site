@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getProjects } from "@/lib/sanity/queries";
+import { getProjects } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
 // Builds /sitemap.xml: the list of every page we want search engines to find.
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
 
   // Pages that always exist
@@ -17,9 +17,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // One page per project. The date only goes in when the project has one,
   // because a made-up "today" date teaches search engines to ignore it.
-  const projects = await getProjects();
+  const projects = getProjects();
   const projectPages: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug.current}`,
+    url: `${baseUrl}/projects/${project.slug}`,
     ...(project.date && { lastModified: new Date(project.date) }),
     changeFrequency: "yearly",
     priority: 0.6,

@@ -1,145 +1,45 @@
-# Portfolio Site
+# jeffordway.com
 
-A modern, responsive portfolio website built with Next.js 15, TypeScript, Tailwind CSS, and Sanity CMS. This site showcases projects, skills, and professional experience with a focus on clean design and optimal user experience.
+Jeff Ordway's portfolio site.
 
-## Features
+**Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Resend for the contact form, hosted on Vercel. Content lives in this repo, so there's no CMS and no database.
 
-- **Responsive Design**: Fully responsive layout that works on all devices
-- **Dark/Light Mode**: Theme switching with system preference detection
-- **Content Management**: Integrated with Sanity CMS for easy content updates
-- **Dynamic Projects**: Showcase work with detailed project pages
-- **Interactive UI Components**: Modern UI with accessibility features
-- **Contact Form**: Email integration using React Email and Resend
-- **SEO Optimized**: Meta tags and structured data for better search visibility
-- **Performance Focused**: Optimized for Core Web Vitals
-- **Type Safety**: Full TypeScript implementation
-- **Testing**: Jest and React Testing Library for component testing
+## Run it
 
-## Tech Stack
+You need Node 22+ and pnpm.
 
-### Frontend
-- **Framework**: Next.js 15 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **State Management**: React Hooks
-- **Theme Management**: next-themes
-- **Icons**: Remix Icons (@remixicon/react)
-- **UI Components**: Custom components with Radix UI primitives
-
-### Backend & CMS
-- **CMS**: Sanity v3
-- **Content Delivery**: GROQ queries
-- **Email**: React Email with Resend
-- **API**: Next.js API routes
-
-### Testing & Quality
-- **Testing**: Jest and React Testing Library
-- **Linting**: ESLint with Next.js config
-- **Type Checking**: TypeScript
-
-## Getting Started
-
-### Prerequisites
-- Node.js 18.17.0 or higher
-- pnpm
-
-### Installation
-
-1. Clone the repository
-```bash
-git clone <repository-url>
-cd obj-portfolio-site
-```
-
-2. Install dependencies
 ```bash
 pnpm install
+pnpm dev        # http://localhost:3000
 ```
 
-3. Set up environment variables
-Create a `.env.local` file in the root directory with the following variables:
-```
-NEXT_PUBLIC_SANITY_PROJECT_ID=your_sanity_project_id
-NEXT_PUBLIC_SANITY_DATASET=production
-NEXT_PUBLIC_SANITY_API_VERSION=2023-05-03
-RESEND_API_KEY=your_resend_api_key
-```
+The site runs without any setup. To send real contact form emails locally, copy `.env.example` to `.env.local` and fill in the Resend values.
 
-### Development
+## Commands
 
-Run the development server:
-```bash
-pnpm dev
-```
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Run the site locally |
+| `pnpm build` | Production build |
+| `pnpm test` | Jest tests (they also check every project file and image) |
+| `pnpm typecheck` | TypeScript check |
+| `pnpm lint` | ESLint |
+| `pnpm email` | Preview the contact form email template on port 3001 |
 
-For email development and testing:
-```bash
-pnpm email
-```
+GitHub Actions runs typecheck, lint, tests and build on every pull request. Vercel builds a preview for every branch and deploys `main` to production.
 
-To run both simultaneously:
-```bash
-pnpm all
-```
+## Adding or editing a project
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
-Email preview server runs on [http://localhost:3001](http://localhost:3001).
+1. Put the images in `public/images/projects/<slug>/`. Resize to 2000px on the longest side first.
+2. Copy any file in `content/projects/` to `content/projects/<slug>.md` and edit it. The top block sets the title, headline, date, hero image, skills and links. Below it, the write-up is in Markdown (`## Heading`, `**bold**`, `- bullet`).
+3. Skills must exist in `src/content/skills.ts`. Add new ones there.
+4. Run `pnpm test`. If something's wrong (a missing image, an unknown skill), it says which file and what to fix.
 
-### Testing
+## Where things are
 
-Run tests:
-```bash
-pnpm test
-```
-
-Watch mode:
-```bash
-pnpm test:watch
-```
-
-Coverage report:
-```bash
-pnpm test:coverage
-```
-
-## Project Structure
-
-```
-/src
-  /app                 # Next.js App Router pages
-    /(site)            # Main site pages
-    /(studio)          # Sanity Studio
-    /api               # API routes
-  /components          # React components
-    /features          # Feature components
-    /layouts           # Layout components
-    /ui                # UI components
-  /emails              # React Email templates
-  /hooks               # Custom React hooks
-  /lib                 # Utility functions
-  /providers           # React context providers
-  /sanity              # Sanity CMS configuration
-    /schemaTypes       # Content schemas
-  /styles              # Global styles
-  /__tests__           # Test files
-```
-
-## Deployment
-
-This site is optimized for deployment on Vercel:
-
-1. Push your code to a GitHub repository
-2. Import the project to Vercel
-3. Set the required environment variables
-4. Deploy
-
-## Contributing
-
-1. Create a feature branch (`git checkout -b feature/amazing-feature`)
-2. Commit your changes (`git commit -m 'Add some amazing feature'`)
-3. Push to the branch (`git push origin feature/amazing-feature`)
-4. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+- `src/app/(site)/`: pages
+- `src/app/api/contact/`: contact form endpoint (Resend, with a Vercel BotID spam check)
+- `src/lib/content.ts`: reads project files
+- `src/lib/site.ts`: site URL, nav links, social links, core values
+- `src/components/`: UI pieces
+- `AGENTS.md`: working rules for this repo

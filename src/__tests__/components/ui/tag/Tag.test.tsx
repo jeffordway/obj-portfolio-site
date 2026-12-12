@@ -67,8 +67,8 @@ describe('Tag Component', () => {
     expect(tagElement).toHaveClass('custom-class');
   });
 
-  it('renders correctly with slug-based icon from Sanity', () => {
-    // This test simulates how the Tag would be used with data from Sanity
+  it('renders correctly with a slug-based icon', () => {
+    // This is how project cards use Tag: the icon is picked by category slug
     // where the icon is derived from a slug
     
     // Create a mock icon component using the Icon component

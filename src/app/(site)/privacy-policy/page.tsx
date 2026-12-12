@@ -91,10 +91,6 @@ export default function PrivacyPolicyPage() {
             <span className="font-semibold">Resend</span> delivers contact
             form messages to my inbox.
           </li>
-          <li>
-            <span className="font-semibold">Sanity</span> stores the project
-            content and images.
-          </li>
         </ul>
         <Text variant="body">
           I may also disclose information if the law requires it.
