@@ -11,8 +11,8 @@ import { Text } from "@/components/ui/typography/Text";
 import { OneColumnGrid } from "@/components/ui/grid/OneColumnGrid";
 import { Avatar } from "@/components/ui/avatar/Avatar";
 
-// Sanity imports
-import { getProjects } from "@/lib/sanity/queries";
+// Content (from the content/projects folder)
+import { getProjects } from "@/lib/content";
 
 // Assets
 import avatarImage from "@/assets/avatar.png";
@@ -28,10 +28,8 @@ export const metadata: Metadata = {
     "I build tools to help you live boldly, serve purposefully, and pursue excellence.",
 };
 
-export const revalidate = 60;
-
-export default async function HomePage() {
-  const projects = await getProjects();
+export default function HomePage() {
+  const projects = getProjects();
 
   // Structured data: tells search engines this site is about a person,
   // and links his social profiles to him. Shows up as JSON in the page source.

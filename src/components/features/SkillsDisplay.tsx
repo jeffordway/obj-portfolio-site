@@ -4,7 +4,7 @@
  * Responsible for rendering a list of skills grouped by category.
  * Assumes data fetching happens externally and receives the data via props.
  *
- * @prop {ProjectSkill[]} skills - An array of skills, each containing category info.
+ * @prop {ResolvedSkill[]} skills - An array of skills, each containing category info.
  */
 import React from "react";
 import { Text } from "@/components/ui/typography/Text";
@@ -12,21 +12,9 @@ import { Tag } from "@/components/ui/tag/Tag";
 import { Icon } from "@/components/ui/icon/Icon";
 import { OneColumnGrid } from "@/components/ui/grid/OneColumnGrid";
 
-// --- Data Types (Assuming structure from Sanity) ---
+import type { ResolvedSkill } from "@/lib/content";
 
-interface SkillCategory {
-  _id: string;
-  title: string;
-  slug?: { current: string }; // Add slug field for icon mapping
-}
-
-interface ProjectSkill {
-  _id: string;
-  title: string;
-  description?: string; // Optional description for the tooltip
-  slug?: { current: string }; // Add slug field for icon mapping
-  category: SkillCategory; // Each skill includes its category
-}
+type ProjectSkill = ResolvedSkill;
 
 // --- Component Props ---
 
@@ -87,10 +75,10 @@ export const SkillsDisplay = ({
           <div className="flex flex-wrap gap-3">
             {groupedSkills[categoryTitle].map((skill) => (
               <Tag
-                key={skill._id}
+                key={skill.slug}
                 label={skill.title}
                 tooltipContent={skill.description}
-                icon={skill.slug?.current ? <Icon name={skill.slug.current} size="sm" /> : undefined}
+                icon={<Icon name={skill.slug} size="sm" />}
               />
             ))}
           </div>

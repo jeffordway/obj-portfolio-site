@@ -15,14 +15,12 @@ export default defineConfig([
       "@typescript-eslint/no-require-imports": "off",
     },
   },
-  // Folders that are generated, or one-off Sanity scripts that are on their way out
+  // Folders that are generated, so there is nothing to lint
   globalIgnores([
     ".next/**",
     "out/**",
     "build/**",
     "coverage/**",
     "next-env.d.ts",
-    "src/sanity/data/**",
-    "scripts/**",
   ]),
 ]);

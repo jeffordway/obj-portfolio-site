@@ -9,10 +9,10 @@ const csp = [
   // vercel.live is the comment toolbar Vercel shows on preview deployments
   "script-src 'self' 'unsafe-inline' https://vercel.live",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://cdn.sanity.io",
+  "img-src 'self' data: blob:",
   "font-src 'self'",
   "media-src 'self'",
-  "connect-src 'self' https://*.apicdn.sanity.io https://*.api.sanity.io https://vercel.live",
+  "connect-src 'self' https://vercel.live",
   "frame-src https://vercel.live",
   "frame-ancestors 'self'",
   "base-uri 'self'",
@@ -23,17 +23,6 @@ const csp = [
 const nextConfig: NextConfig = {
   // Don't advertise which framework the site runs on (the "X-Powered-By" header)
   poweredByHeader: false,
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
-        pathname: "**",
-      },
-    ],
-  },
-  // Transpile Sanity packages that use modern JavaScript features
-  transpilePackages: ["@sanity"],
   // Old legal pages were merged into two. Send old links to the right place.
   async redirects() {
     return [
@@ -63,8 +52,7 @@ const nextConfig: NextConfig = {
         // key to 'Content-Security-Policy' to enforce it. Before you do, open
         // /contact on a preview and check the console: one script there uses
         // eval, and if it's the bot check, script-src needs 'unsafe-eval'.
-        // The Sanity Studio (/studio) is skipped because it loads from many places.
-        source: '/((?!studio).*)',
+        source: '/:path*',
         headers: [{ key: 'Content-Security-Policy-Report-Only', value: csp }],
       },
     ];

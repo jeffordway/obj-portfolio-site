@@ -6,18 +6,10 @@ import { Card } from '@/components/ui/card/Card';
 import { Tag } from '@/components/ui/tag/Tag';
 import { Icon } from '@/components/ui/icon/Icon';
 import { Text } from '@/components/ui/typography/Text';
-import { urlFor } from '@/sanity/lib/image';
-
-// Import the Project and Category types from our centralized queries file
-import { type Project, type Category } from '@/lib/sanity/queries';
-// Import the custom hook for deriving categories from skills
-import { useProjectsWithDerivedCategories } from '@/hooks/useDerivedCategories';
+import type { Project } from '@/lib/content';
 
 export function LazyProjects({ projects }: { projects: Project[] }) {
   const [visibleCount, setVisibleCount] = useState(6);
-  
-  // Use our custom hook to derive categories from skills
-  const projectsWithCategories = useProjectsWithDerivedCategories(projects);
   
   // Load more projects when user scrolls to the bottom
   useEffect(() => {
@@ -33,44 +25,29 @@ export function LazyProjects({ projects }: { projects: Project[] }) {
   }, [projects.length]);
   
   // Only show the first 'visibleCount' projects
-  const visibleProjects = projectsWithCategories.slice(0, visibleCount);
+  const visibleProjects = projects.slice(0, visibleCount);
   
   return (
     <AutoGrid gap={8}>
       {visibleProjects.length > 0 ? (
         visibleProjects.map((project) => (
           // Title and summary sit under each card so they show without hovering (phones can't hover)
-          <div key={project._id} className="flex flex-col gap-3">
+          <div key={project.slug} className="flex flex-col gap-3">
             <Card
               title={project.title}
               description={project.headline || ''}
-              imageUrl={
-                project.heroImage
-                  ? // Cards are square and never wider than about 800px on screen,
-                    // so ask Sanity for a 1000px square, not the full original upload.
-                    urlFor(project.heroImage)
-                      .width(1000)
-                      .height(1000)
-                      .fit('crop')
-                      .auto('format')
-                      .quality(80)
-                      .url()
-                  : ''
-              }
-              imageAlt={`${project.title} project screenshot`}
-              href={`/projects/${project.slug.current}`}
-              tags={project.categories ? project.categories.map((category) => (
+              // Next.js resizes this for each screen, so the full photo is never sent
+              imageUrl={project.hero.src}
+              imageAlt={project.hero.alt}
+              href={`/projects/${project.slug}`}
+              tags={project.categories.map((category) => (
                 <Tag
-                  key={category._id}
+                  key={category.slug}
                   label={category.title}
-                  icon={
-                    category.slug?.current ? (
-                      <Icon name={category.slug.current} size="sm" />
-                    ) : undefined
-                  }
+                  icon={<Icon name={category.slug} size="sm" />}
                   tooltipContent={category.description}
                 />
-              )) : undefined}
+              ))}
               className="aspect-square w-full"
             />
             <div>

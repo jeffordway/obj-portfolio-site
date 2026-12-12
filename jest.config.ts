@@ -23,8 +23,6 @@ const config: Config = {
     '!src/**/_*.{js,jsx,ts,tsx}',
     '!src/**/index.{js,jsx,ts,tsx}',
     '!src/**/*.stories.{js,jsx,ts,tsx}',
-    '!src/sanity/**',
-    '!src/app/(studio)/**',
     '!**/node_modules/**',
     '!**/.next/**',
   ],
