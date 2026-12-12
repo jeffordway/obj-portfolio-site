@@ -37,7 +37,7 @@ export async function sanityFetch<T>({
   tags = [],
 }: {
   query: string;
-  params?: Record<string, any>;
+  params?: Record<string, unknown>;
   tags?: string[];
 }): Promise<T> {
   const isDevelopment = process.env.NODE_ENV === "development";

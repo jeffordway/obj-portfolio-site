@@ -154,7 +154,6 @@ describe('useForm hook', () => {
 
     // Manually set an error before submitting to trigger focus logic
     act(() => {
-      // @ts-expect-error: direct state mutation for test only
       result.current.errors.name = 'Name is required';
     });
 

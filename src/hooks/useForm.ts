@@ -16,7 +16,7 @@ export type FormErrors<T> = Partial<Record<keyof T, string>>;
 /**
  * Configuration options for the useForm hook
  */
-export interface UseFormConfig<T extends Record<string, any>> {
+export interface UseFormConfig<T extends Record<string, unknown>> {
   /**
    * Initial form data
    */
@@ -36,7 +36,7 @@ export interface UseFormConfig<T extends Record<string, any>> {
 /**
  * Custom hook for form handling with validation
  */
-export function useForm<T extends Record<string, any>>({
+export function useForm<T extends Record<string, unknown>>({
   initialValues,
   validationSchema,
   onSubmit,
@@ -104,7 +104,7 @@ export function useForm<T extends Record<string, any>>({
    * Set a specific field value programmatically
    */
   const setFieldValue = useCallback(
-    (field: keyof T, value: any) => {
+    (field: keyof T, value: T[keyof T]) => {
       setValues((prev) => ({ ...prev, [field]: value }));
 
       // Clear error for this field

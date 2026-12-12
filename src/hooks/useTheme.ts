@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMounted } from "@/hooks/useMounted";
 import { useTheme as useNextTheme } from "next-themes";
 
 /**
@@ -11,12 +11,8 @@ import { useTheme as useNextTheme } from "next-themes";
  */
 export function useTheme() {
   const { theme, setTheme } = useNextTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // Ensure component is mounted before rendering to prevent hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // The saved theme is only known in the browser, so wait until then
+  const mounted = useMounted();
 
   /**
    * Determine the next theme in the cycle: light -> dark -> system -> light

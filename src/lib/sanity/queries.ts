@@ -76,7 +76,7 @@ export interface AboutPageData {
   title: string;
   headline: string;
   aboutContent: PortableTextBlock[];
-  bentoItems: any[]; // Define a more specific type if needed
+  bentoItems: unknown[];
 }
 
 // --- Revalidation Tag Constants ---

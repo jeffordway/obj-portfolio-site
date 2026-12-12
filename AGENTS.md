@@ -28,7 +28,9 @@ The same rules sit at the top of every one of Jeff's repos.
 - `pnpm test`: run the Jest tests
 - `pnpm build`: production build. Run this before pushing.
 - `pnpm typecheck`: check the TypeScript types
-- `pnpm lint`: currently broken (the ESLint config crashes). Fixing it is on the to-do list.
+- `pnpm lint`: check the code with ESLint
+
+GitHub Actions runs typecheck, lint, tests and build on every PR (`.github/workflows/ci.yml`). Dependabot opens weekly update PRs.
 
 ## Where things are
 

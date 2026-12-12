@@ -236,7 +236,9 @@ export function useScroll({
       debouncedScrollHandler(); // Handle expensive calculations with debounce
     };
 
-    // Initialize scroll state
+    // Read the starting scroll position once. The page may load already scrolled
+    // (for example after a refresh), and that only exists in the browser.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     handleScroll();
 
     // Add event listener with passive flag for better performance

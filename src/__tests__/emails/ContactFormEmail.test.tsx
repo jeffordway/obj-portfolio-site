@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import ContactFormEmail from '@/emails/ContactFormEmail';
 
 // Mock the react-email components
-jest.mock('@react-email/components', () => ({
+jest.mock('react-email', () => ({
   Html: ({ children, lang }: { children: React.ReactNode; lang: string }) => (
     <div data-testid="html" data-lang={lang}>
       {children}
