@@ -7267,8 +7267,8 @@ packages:
   tar-stream@3.1.8:
     resolution: {integrity: sha512-U6QpVRyCGHva435KoNWy9PRoi2IFYCgtEhq9nmrPPpbRacPs9IH4aJ3gbrFC8dPcXvdSZ4XXfXT5Fshbp2MtlQ==}
 
-  tar@7.5.13:
-    resolution: {integrity: sha512-tOG/7GyXpFevhXVh8jOPJrmtRpOTsYqUIkVdVooZYJS/z8WhfQUX8RJILmeuJNinGAMSu1veBr4asSHFt5/hng==}
+  tar@7.5.24:
+    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
   teex@1.0.1:
@@ -10798,7 +10798,7 @@ snapshots:
       rxjs: 7.8.2
       semver: 7.7.4
       smol-toml: 1.6.1
-      tar: 7.5.13
+      tar: 7.5.24
       tar-fs: 3.1.2
       tar-stream: 3.1.8
       tinyglobby: 0.2.16
@@ -10913,7 +10913,7 @@ snapshots:
       get-it: 8.7.2
       json-stream-stringify: 3.1.6
       p-queue: 9.2.0
-      tar: 7.5.13
+      tar: 7.5.24
       tar-stream: 3.1.8
     transitivePeerDependencies:
       - bare-abort-controller
@@ -16073,7 +16073,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@7.5.13:
+  tar@7.5.24:
     dependencies:
       '@isaacs/fs-minipass': 4.0.1
       chownr: 3.0.0
