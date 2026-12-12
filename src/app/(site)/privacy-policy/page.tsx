@@ -83,8 +83,9 @@ export default function PrivacyPolicyPage() {
         </Text>
         <ul className="list-disc pl-5 space-y-2">
           <li>
-            <span className="font-semibold">Vercel</span> hosts the site and
-            provides the anonymous visit and speed statistics.
+            <span className="font-semibold">Vercel</span> hosts the site,
+            provides the anonymous visit and speed statistics, and runs a
+            bot check when you send the contact form, to block spam.
           </li>
           <li>
             <span className="font-semibold">Resend</span> delivers contact
